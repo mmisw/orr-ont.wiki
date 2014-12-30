@@ -210,6 +210,11 @@ Set-Cookie: JSESSIONID=a4z6g92prvbvkmz7uvn4zz0l;Path=/
 ```
 
 #### Post a self-hosted ontology:
+
+A self-hosted ontology is simply one whose URI has the service URL as a prefix. For example, if
+the service is located at `http://mmisw.org/ont/` then an ontology with URI 
+`http://mmisw.org/ont/myontology` will be self-hosted.
+
 ```shell
 $ http -f post localhost:8080/ont uri=http://localhost:8080/ont/mmi/selfhosted name="self-hosted entry" orgName=mmi userName=calvin file@src/test/resources/test.rdf format=rdf
 HTTP/1.1 200 OK
@@ -226,7 +231,7 @@ Transfer-Encoding: chunked
 }
 ```
 
-#### Get a self-hosted ontology:
+#### Get a self-hosted ontology (with direct request to its URL):
 ```shell
 $ http get http://localhost:8080/ont/mmi/selfhosted
 HTTP/1.1 200 OK
