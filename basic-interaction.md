@@ -119,19 +119,6 @@ Server: Jetty(8.1.8.v20121106)
 
 ### ontologies
 
-#### Get all registered ontologies:
-```shell
-$ http get localhost:8080/ont
-HTTP/1.1 200 OK
-Content-Length: 2
-Content-Type: application/json;charset=UTF-8
-Expires: Thu, 01 Jan 1970 00:00:00 GMT
-Server: Jetty(8.1.8.v20121106)
-Set-Cookie: JSESSIONID=1oddrydb7suyi1u0fal7ew4o6k;Path=/
-
-[]
-```
-
 #### Register a new ontology:
 ```shell
 $ http -f post localhost:8080/ont uri=http://ont1 name=example orgName=mmi userName=calvin file@src/test/resources/test.rdf format=rdf
@@ -177,7 +164,6 @@ Set-Cookie: JSESSIONID=19emqgufcdmqq51aazhcnb2sv;Path=/
 
 [
     {
-        "latestVersion": "20141229T175445",
         "name": "",
         "uri": "http://ont1",
         "versions": [
@@ -311,4 +297,32 @@ Transfer-Encoding: chunked
     "uri": "http://ont1",
     "version": "20141229T175445"
 }
+```
+
+#### Get all registered ontologies:
+```shell
+$ http get localhost:8080/ont
+HTTP/1.1 200 OK
+Content-Length: 190
+Content-Type: application/json;charset=UTF-8
+Expires: Thu, 01 Jan 1970 00:00:00 GMT
+Server: Jetty(8.1.8.v20121106)
+Set-Cookie: JSESSIONID=1axq2kdvs3wle1wukxxffrf1pl;Path=/
+
+[
+    {
+        "name": "example",
+        "uri": "http://ont1",
+        "versions": [
+            "20141229T175222"
+        ]
+    },
+    {
+        "name": "self-hosted entry (renamed)",
+        "uri": "http://localhost:8080/ont/mmi/selfhosted",
+        "versions": [
+            "20141229T181002"
+        ]
+    }
+]
 ```
