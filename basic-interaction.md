@@ -100,7 +100,7 @@ Transfer-Encoding: chunked
 }
 ```
 
-#### Get an organization:
+#### Get all organizations:
 ```shell
 $ http get  localhost:8080/org
 HTTP/1.1 200 OK
@@ -115,6 +115,21 @@ Server: Jetty(8.1.8.v20121106)
         "registered": "2014-12-30T01:48:59Z"
     }
 ]
+```
+
+#### Get an organization:
+```shell
+$ http get  localhost:8080/org/mmi
+HTTP/1.1 200 OK
+Content-Length: 74
+Content-Type: application/json;charset=UTF-8
+Server: Jetty(8.1.8.v20121106)
+
+{
+    "name": "mmi project",
+    "orgName": "mmi",
+    "registered": "2014-12-30T01:48:59Z"
+}
 ```
 
 ### ontologies
