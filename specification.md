@@ -22,7 +22,7 @@ $ ./sbt test
 [info] + return 200 with correct password
 [info] + return 401 with bad password
 [info]
-[info] Update a user (PUT /user) should
+[info] Update a user (PUT /user/:userName) should
 [info] + fail with no credentials
 [info] + succeed with user credentials
 [info] + succeed with admin credentials
@@ -85,7 +85,7 @@ $ ./sbt test
 [info] + fail with non-member of corresponding org
 [info] + succeed with member credentials
 [info]
-[info] Delete a user (DELETE /user) should
+[info] Delete a user (DELETE /user/:userName) should
 [info] + fail with no credentials
 [info] + fail with regular user credentials
 [info] + succeed with admin credentials
@@ -98,12 +98,12 @@ $ ./sbt test
 [info] + fail for /org with regular user credentials
 [info] + fail for /user with regular user credentials
 [info] + succeed for /ont with admin credentials
-[info] + succeed for /ont with admin credentials
-[info] + succeed for /ont with admin credentials
+[info] + succeed for /org with admin credentials
+[info] + succeed for /user with admin credentials
 [info]
 [info]
 [info] Total for specification SequenceSpec
-[info] Finished in 11 seconds, 139 ms
+[info] Finished in 11 seconds, 6 ms
 [info] 58 examples, 0 failure, 0 error
 [info]
 [info] Passed: Total 58, Failed 0, Errors 0, Passed 58
