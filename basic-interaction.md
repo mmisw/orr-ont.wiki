@@ -1,6 +1,6 @@
 ## Some manual interaction ##
 
-For specification and tests, see [here](../specification).
+For specification and tests, see [here](specification).
 
 Note: this is work in progress!
 
