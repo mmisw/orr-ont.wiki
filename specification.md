@@ -1,4 +1,4 @@
-As currently captured in spec tests:
+As currently captured in [spec tests](https://github.com/mmisw/orr-ont/blob/5f601cc3997169f7aff458a1bcceef5da6c4974d/src/test/scala/org/mmisw/orr/ont/SequenceSpec.scala):
 
 ```
 $ ./sbt test
