@@ -15,9 +15,30 @@ Start orr-ont:
 $ cd orr-ont
 $ ./sbt 'container:start'
 ```
-Make sure `/etc/orront.conf` has the corresponding mongo connection parameters. 
+Make sure `/etc/orront.conf` has the corresponding mongo connection parameters. This file looks like the following for the interaction described below:
+```conf
+admin {
+  password = "admpw"
+}
 
-The interaction below in on the command line using [httpie](https://github.com/jakubroztocil/httpie).
+mongo {
+  host = localhost
+  port = 27017
+  db   = orr-ont
+
+  // collection names:
+  ontologies    = ontologies
+  users         = users
+  organizations = organizations
+}
+
+files {
+    baseDirectory = /Users/carueda/orr-ont-base-directory
+}
+```
+
+The interaction below is on the command line using [httpie](https://github.com/jakubroztocil/httpie). You may want to use a tool like [Robomongo](http://robomongo.org/) to inspect the actual contents of the Mongo collections as you perform the operations.
+
 
 ### Users
 
@@ -42,7 +63,7 @@ Server: Jetty(8.1.8.v20121106)
 ```
 #### Create a user:
 ```shell
-$ http -a admin:admin post localhost:8080/user userName=calvin firstName=Cal lastName=Vin password=hobbes
+$ http -a admin:admpw post localhost:8080/user userName=calvin firstName=Cal lastName=Vin password=hobbes
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 Expires: Thu, 01 Jan 1970 00:00:00 GMT
@@ -82,7 +103,7 @@ Server: Jetty(8.1.8.v20121106)
 #### Create an organization:
 
 ```shell
-http -a admin:admin post localhost:8080/org orgName=mmi name="mmi project"  members:='["calvin"]'
+http -a admin:admpw post localhost:8080/org orgName=mmi name="mmi project"  members:='["calvin"]'
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 Expires: Thu, 01 Jan 1970 00:00:00 GMT
@@ -133,7 +154,7 @@ Server: Jetty(8.1.8.v20121106)
 
 #### Register a new ontology:
 ```shell
-$ http -a admin:admin -f post localhost:8080/ont uri=http://ont1 name=example orgName=mmi userName=calvin  file@src/test/resources/test.rdf format=rdf
+$ http -a admin:admpw -f post localhost:8080/ont uri=http://ont1 name=example orgName=mmi userName=calvin  file@src/test/resources/test.rdf format=rdf
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 Expires: Thu, 01 Jan 1970 00:00:00 GMT
@@ -151,7 +172,7 @@ Transfer-Encoding: chunked
 
 #### Register a new version of the ontology above:
 ```shell
-$ http -a admin:admin -f put localhost:8080/ont uri=http://ont1 userName=calvin file@src/test/resources/test.rdf format=rdf
+$ http -a admin:admpw -f put localhost:8080/ont uri=http://ont1 userName=calvin file@src/test/resources/test.rdf format=rdf
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 Expires: Thu, 01 Jan 1970 00:00:00 GMT
@@ -211,7 +232,7 @@ the service is located at `http://mmisw.org/ont/` then an ontology with URI
 `http://mmisw.org/ont/myontology` will be self-hosted.
 
 ```shell
-http -a admin:admin -f post localhost:8080/ont uri=http://localhost:8080/ont/mmi/selfhosted name="self-hosted entry" orgName=mmi userName=calvin file@src/test/resources/test.rdf format=rdf
+http -a admin:admpw -f post localhost:8080/ont uri=http://localhost:8080/ont/mmi/selfhosted name="self-hosted entry" orgName=mmi userName=calvin file@src/test/resources/test.rdf format=rdf
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 Expires: Thu, 01 Jan 1970 00:00:00 GMT
@@ -263,7 +284,7 @@ Server: Jetty(8.1.8.v20121106)
 
 #### Change name of a version of an ontology:
 ```shell
-$ http -a admin:admin -f put localhost:8080/ont uri=http://localhost:8080/ont/mmi/selfhosted version=20141231T182618 userName=calvin name="self-hosted entry (renamed)"
+$ http -a admin:admpw -f put localhost:8080/ont uri=http://localhost:8080/ont/mmi/selfhosted version=20141231T182618 userName=calvin name="self-hosted entry (renamed)"
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 Expires: Thu, 01 Jan 1970 00:00:00 GMT
@@ -281,7 +302,7 @@ Transfer-Encoding: chunked
 
 #### Unregister a particular ontology version:
 ```shell
-$ http -a admin:admin delete localhost:8080/ont\?uri=http://ont1\&version=20141231T181812\&userName=calvin
+$ http -a admin:admpw delete localhost:8080/ont\?uri=http://ont1\&version=20141231T181812\&userName=calvin
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 Expires: Thu, 01 Jan 1970 00:00:00 GMT
@@ -301,7 +322,7 @@ Transfer-Encoding: chunked
 
 (just omit the version parameter)
 ```shell
-$ http -a admin:admin delete localhost:8080/ont\?uri=http://ont1\&userName=calvin
+$ http -a admin:admpw delete localhost:8080/ont\?uri=http://ont1\&userName=calvin
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 Expires: Thu, 01 Jan 1970 00:00:00 GMT
