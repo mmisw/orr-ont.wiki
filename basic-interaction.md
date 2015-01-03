@@ -2,7 +2,13 @@
 
 For specification and tests, see [here](specification).
 
-Note: this is work in progress!
+The interaction described below was done on the command line using [httpie](https://github.com/jakubroztocil/httpie). You may also want to use a tool like [Robomongo](http://robomongo.org/) to inspect the actual contents of the Mongo collections as you perform the operations.
+
+**Note**:  (in general, this is work in progress, and as time permits, which is very little unfortunately.)
+* all authenticated interaction uses basic HTTP authentication; a more definitive/appropriate mechanism TBD.
+* all interaction is mostly JSON-oriented: the orr-ont service is manly intended to be used by applications (not end-users);
+* responses shown below reflect information for purposes of the response itself (not necessarily reflecting the structure or whole contents of corresponding document(s) in the database);
+
 
 Start mongo if not already running, for example:
 ```shell
@@ -36,9 +42,6 @@ files {
     baseDirectory = /Users/carueda/orr-ont-base-directory
 }
 ```
-
-The interaction below is on the command line using [httpie](https://github.com/jakubroztocil/httpie). You may want to use a tool like [Robomongo](http://robomongo.org/) to inspect the actual contents of the Mongo collections as you perform the operations.
-
 
 ### Users
 
@@ -150,6 +153,22 @@ Server: Jetty(8.1.8.v20121106)
 }
 ```
 
+#### Get members of an organization:
+```shell
+$ http get :8080/org/mmi/members
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
+Server: Jetty(8.1.8.v20121106)
+Transfer-Encoding: chunked
+
+{
+    "members": [
+        "calvin"
+    ],
+    "orgName": "mmi"
+}
+```
+
 ### Ontologies
 
 #### Register a new ontology:
@@ -168,6 +187,29 @@ Transfer-Encoding: chunked
     "uri": "http://ont1",
     "version": "20141231T181812"
 }
+```
+
+#### Get ontologies of a given organization:
+
+Note: filtering mechanism for queries is very preliminary (and low priority for the time being).
+
+```shell
+$ http get :8080/ont\?orgName=mmi
+HTTP/1.1 200 OK
+Content-Length: 143
+Content-Type: application/json;charset=UTF-8
+Server: Jetty(8.1.8.v20121106)
+
+[
+    {
+        "name": "self-hosted entry (renamed again5)",
+        "orgName": "mmi",
+        "uri": "http://localhost:8080/ont/mmi/selfhosted",
+        "versions": [
+            "20141231T182618"
+        ]
+    }
+]
 ```
 
 #### Register a new version of the ontology above:
