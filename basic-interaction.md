@@ -47,7 +47,7 @@ The interaction below is on the command line using [httpie](https://github.com/j
 (if not already in the database, the 'admin' user is automatically created when orr-ont starts)
 
 ```shell
-$ http get http://localhost:8080/user
+$ http get :8080/user
 HTTP/1.1 200 OK
 Content-Length: 58
 Content-Type: application/json;charset=UTF-8
@@ -63,7 +63,7 @@ Server: Jetty(8.1.8.v20121106)
 ```
 #### Create a user:
 ```shell
-$ http -a admin:admpw post localhost:8080/user userName=calvin firstName=Cal lastName=Vin password=hobbes
+$ http -a admin:admpw post :8080/user userName=calvin firstName=Cal lastName=Vin password=hobbes
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 Expires: Thu, 01 Jan 1970 00:00:00 GMT
@@ -80,7 +80,7 @@ Transfer-Encoding: chunked
 
 #### Get all users:
 ```shell
-$ http get http://localhost:8080/user
+$ http get :8080/user
 HTTP/1.1 200 OK
 Content-Length: 116
 Content-Type: application/json;charset=UTF-8
@@ -103,7 +103,7 @@ Server: Jetty(8.1.8.v20121106)
 #### Create an organization:
 
 ```shell
-http -a admin:admpw post localhost:8080/org orgName=mmi name="mmi project"  members:='["calvin"]'
+http -a admin:admpw post :8080/org orgName=mmi name="mmi project"  members:='["calvin"]'
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 Expires: Thu, 01 Jan 1970 00:00:00 GMT
@@ -120,7 +120,7 @@ Transfer-Encoding: chunked
 
 #### Get all organizations:
 ```shell
-$ http get localhost:8080/org
+$ http get :8080/org
 HTTP/1.1 200 OK
 Content-Length: 76
 Content-Type: application/json;charset=UTF-8
@@ -137,7 +137,7 @@ Server: Jetty(8.1.8.v20121106)
 
 #### Get an organization:
 ```shell
-$ http get localhost:8080/org/mmi
+$ http get :8080/org/mmi
 HTTP/1.1 200 OK
 Content-Length: 74
 Content-Type: application/json;charset=UTF-8
@@ -154,7 +154,7 @@ Server: Jetty(8.1.8.v20121106)
 
 #### Register a new ontology:
 ```shell
-$ http -a admin:admpw -f post localhost:8080/ont uri=http://ont1 name=example orgName=mmi userName=calvin  file@src/test/resources/test.rdf format=rdf
+$ http -a admin:admpw -f post :8080/ont uri=http://ont1 name=example orgName=mmi userName=calvin  file@src/test/resources/test.rdf format=rdf
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 Expires: Thu, 01 Jan 1970 00:00:00 GMT
@@ -172,7 +172,7 @@ Transfer-Encoding: chunked
 
 #### Register a new version of the ontology above:
 ```shell
-$ http -a admin:admpw -f put localhost:8080/ont uri=http://ont1 userName=calvin file@src/test/resources/test.rdf format=rdf
+$ http -a admin:admpw -f put :8080/ont uri=http://ont1 userName=calvin file@src/test/resources/test.rdf format=rdf
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 Expires: Thu, 01 Jan 1970 00:00:00 GMT
@@ -189,7 +189,7 @@ Transfer-Encoding: chunked
 ```
 
 ```shell
-$ http get localhost:8080/ont
+$ http get :8080/ont
 HTTP/1.1 200 OK
 Content-Length: 82
 Content-Type: application/json;charset=UTF-8
@@ -209,7 +209,7 @@ Server: Jetty(8.1.8.v20121106)
 
 #### Get an ontology in N3:
 ```shell
-http get localhost:8080/ont\?uri=http://ont1\&format=n3
+http get :8080/ont\?uri=http://ont1\&format=n3
 HTTP/1.1 200 OK
 Content-Length: 268
 Content-Type: text/n3;charset=UTF-8
@@ -232,7 +232,7 @@ the service is located at `http://mmisw.org/ont/` then an ontology with URI
 `http://mmisw.org/ont/myontology` will be self-hosted.
 
 ```shell
-http -a admin:admpw -f post localhost:8080/ont uri=http://localhost:8080/ont/mmi/selfhosted name="self-hosted entry" orgName=mmi userName=calvin file@src/test/resources/test.rdf format=rdf
+http -a admin:admpw -f post :8080/ont uri=http://localhost:8080/ont/mmi/selfhosted name="self-hosted entry" orgName=mmi userName=calvin file@src/test/resources/test.rdf format=rdf
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 Expires: Thu, 01 Jan 1970 00:00:00 GMT
@@ -284,7 +284,7 @@ Server: Jetty(8.1.8.v20121106)
 
 #### Change name of a version of an ontology:
 ```shell
-$ http -a admin:admpw -f put localhost:8080/ont uri=http://localhost:8080/ont/mmi/selfhosted version=20141231T182618 userName=calvin name="self-hosted entry (renamed)"
+$ http -a admin:admpw -f put :8080/ont uri=http://localhost:8080/ont/mmi/selfhosted version=20141231T182618 userName=calvin name="self-hosted entry (renamed)"
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 Expires: Thu, 01 Jan 1970 00:00:00 GMT
@@ -302,7 +302,7 @@ Transfer-Encoding: chunked
 
 #### Unregister a particular ontology version:
 ```shell
-$ http -a admin:admpw delete localhost:8080/ont\?uri=http://ont1\&version=20141231T181812\&userName=calvin
+$ http -a admin:admpw delete :8080/ont\?uri=http://ont1\&version=20141231T181812\&userName=calvin
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 Expires: Thu, 01 Jan 1970 00:00:00 GMT
@@ -322,7 +322,7 @@ Transfer-Encoding: chunked
 
 (just omit the version parameter)
 ```shell
-$ http -a admin:admpw delete localhost:8080/ont\?uri=http://ont1\&userName=calvin
+$ http -a admin:admpw delete :8080/ont\?uri=http://ont1\&userName=calvin
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 Expires: Thu, 01 Jan 1970 00:00:00 GMT
