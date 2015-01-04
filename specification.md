@@ -1,4 +1,4 @@
-The spec is currently captured in [SequenceSpec.scala](https://github.com/mmisw/orr-ont/blob/bfa7b099857d1c77be33811961d1fb95b30c095c/src/test/scala/org/mmisw/orr/ont/SequenceSpec.scala). Below is the output.
+The spec is currently captured in [SequenceSpec.scala](https://github.com/mmisw/orr-ont/blob/f0665add04d9190bcd558845d9ceae226654bf0e/src/test/scala/org/mmisw/orr/ont/SequenceSpec.scala). Below is the output.
 
 ```
 $ ./sbt test
@@ -10,6 +10,9 @@ $ ./sbt test
 [info]
 [info] Get admin user (GET /user/admin) should
 [info] + succeed
+[info]
+[info] Get non-existent user (GET /ont) should
+[info] + fail with not found status
 [info]
 [info] Create new users (POST /user) should
 [info] + fail with no credentials
@@ -31,6 +34,9 @@ $ ./sbt test
 [info]
 [info] Get all orgs (GET /org) should
 [info] + succeed
+[info]
+[info] Get non-existent org (GET /ont) should
+[info] + fail with not found status
 [info]
 [info] Create new orgs (POST /org) should
 [info] + fail with no credentials
@@ -54,6 +60,9 @@ $ ./sbt test
 [info]
 [info] Get all onts (GET /ont) should
 [info] + succeed
+[info]
+[info] Get non-existent ont (GET /ont) should
+[info] + fail with not found status
 [info]
 [info] Register a new ont (POST /ont) should
 [info] + fail with no credentials
@@ -111,8 +120,8 @@ $ ./sbt test
 [info]
 [info]
 [info] Total for specification SequenceSpec
-[info] Finished in 10 seconds, 388 ms
-[info] 60 examples, 0 failure, 0 error
+[info] Finished in 10 seconds, 320 ms
+[info] 63 examples, 0 failure, 0 error
 [info]
-[info] Passed: Total 60, Failed 0, Errors 0, Passed 60
+[info] Passed: Total 63, Failed 0, Errors 0, Passed 63
 ```
