@@ -4,10 +4,11 @@ For specification and tests, see [here](specification).
 
 The interaction described below was done on the command line using [httpie](https://github.com/jakubroztocil/httpie). You may also want to use a tool like [Robomongo](http://robomongo.org/) to inspect the actual contents of the Mongo collections as you perform the operations.
 
-**Note**:  (in general, this is work in progress, and as time permits, which is very little unfortunately.)
-* all authenticated interaction uses basic HTTP authentication; a more definitive/appropriate mechanism TBD.
-* all interaction is mostly JSON-oriented: the orr-ont service is manly intended to be used by applications (not end-users);
-* responses shown below reflect information for purposes of the response itself (not necessarily reflecting the structure or whole contents of corresponding document(s) in the database);
+**Note**:  (in general, this is work in progress, and as time permits :/)
+* All authenticated interaction uses basic HTTP authentication; a more definitive/appropriate mechanism TBD.
+* Except for ontology resolution (that can be dispatched in different formats), all API interaction is mostly JSON-oriented: the orr-ont service is mainly intended to be used by applications (not end-users). 
+* Responses shown below reflect information for purposes of the response itself (not necessarily reflecting the structure or whole contents of corresponding document(s) in the database).
+* There's no yet complete consistency in the operations.
 
 
 Start mongo if not already running, for example:
@@ -101,12 +102,27 @@ Server: Jetty(8.1.8.v20121106)
 ]
 ```
 
+#### Get a user:
+```shell
+$ http get :8080/api/v0/user/calvin
+HTTP/1.1 200 OK
+Content-Length: 80
+Content-Type: application/json;charset=UTF-8
+Server: Jetty(8.1.8.v20121106)
+
+{
+    "ontUri": "http://ont1",
+    "registered": "2015-01-01T02:14:29Z",
+    "userName": "calvin"
+}
+```
+
 ### Organizations
 
 #### Create an organization:
 
 ```shell
-http -a admin:admpw post :8080/api/v0/org orgName=mmi name="mmi project"  members:='["calvin"]'
+$ http -a admin:admpw post :8080/api/v0/org orgName=mmi name="mmi project"  members:='["calvin"]'
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 Expires: Thu, 01 Jan 1970 00:00:00 GMT
@@ -249,9 +265,9 @@ Server: Jetty(8.1.8.v20121106)
 ]
 ```
 
-#### Get an ontology in N3:
+#### Get an ontology in a particular format:
 ```shell
-http get :8080/api/v0/ont\?uri=http://ont1\&format=n3
+$ http get :8080/api/v0/ont\?uri=http://ont1\&format=n3
 HTTP/1.1 200 OK
 Content-Length: 268
 Content-Type: text/n3;charset=UTF-8
@@ -274,7 +290,7 @@ the service is located at `http://mmisw.org/ont/` then an ontology with URI
 `http://mmisw.org/ont/myontology` will be self-hosted.
 
 ```shell
-http -a admin:admpw -f post :8080/api/v0/ont uri=http://localhost:8080/ont/mmi/selfhosted name="self-hosted entry" orgName=mmi userName=calvin file@src/test/resources/test.rdf format=rdf
+$ http -a admin:admpw -f post :8080/api/v0/ont uri=http://localhost:8080/ont/mmi/selfhosted name="self-hosted entry" orgName=mmi userName=calvin file@src/test/resources/test.rdf format=rdf
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 Expires: Thu, 01 Jan 1970 00:00:00 GMT
