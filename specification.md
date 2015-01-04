@@ -1,4 +1,4 @@
-The spec is currently captured in [SequenceSpec.scala](https://github.com/mmisw/orr-ont/blob/f0665add04d9190bcd558845d9ceae226654bf0e/src/test/scala/org/mmisw/orr/ont/SequenceSpec.scala). Below is the output.
+The spec is currently captured in [SequenceSpec.scala](https://github.com/mmisw/orr-ont/blob/30b0f87d701accd968c40c66e9a02dff66b5576d/src/test/scala/org/mmisw/orr/ont/SequenceSpec.scala). Below is the output.
 
 ```
 $ ./sbt test
@@ -120,7 +120,7 @@ $ ./sbt test
 [info]
 [info]
 [info] Total for specification SequenceSpec
-[info] Finished in 10 seconds, 320 ms
+[info] Finished in 10 seconds, 837 ms
 [info] 63 examples, 0 failure, 0 error
 [info]
 [info] Passed: Total 63, Failed 0, Errors 0, Passed 63
