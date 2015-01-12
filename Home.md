@@ -1,6 +1,6 @@
-Comparison between current "ont" and new "orr-ont":
+Similarly as with "[ont](https://github.com/mmisw/ont)," the orr-ont service mainly provides an API for client applications to access and manage a repository of ontologies and corresponding submitting users.
 
-(this is preliminary, not exhaustive, and possibly not completely accurate, but should give a good sense of the work being done and planned)
+The following is a comparison between "ont" and "orr-ont" with respect to various aspects. This is preliminary, not exhaustive, but should give a good sense of the intent.
 
 | Aspect                           | ont                               | orr-ont                          |
 | ---------------------------      |-----------------------------------|---------------------             |
@@ -19,4 +19,6 @@ Comparison between current "ont" and new "orr-ont":
 In general, because of the new and simplified mechanisms in orr-ont, a number of benefits are expected:
 * Easier installation because of reduced number of important dependencies
 * Better performance (possibly very significant)
+
+Also, the code is simplified and should be easier to maintain and extend thanks to the use of a modern Web micro-framework as provided by [Scalatra](http://www.scalatra.org/). Other frameworks could also be considered (in particular [Akka HTTP](https://typesafe.com/blog/akka-http-preview), but Scalatra is proving to be an excellent alternative at least for the time being.
 
