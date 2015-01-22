@@ -11,6 +11,7 @@ Organizations:
 
 Ontologies:
 * http://mmisw.org/orr-ont/api/v0/ont
+* http://mmisw.org/orr-ont/api/v0/ont?orgName=ioos
 * http://mmisw.org/orr-ont/api/v0/ont?uri=http://mmisw.org/ont/mmi/device&format=jsonld
 * http://mmisw.org/orr-ont/api/v0/ont?uri=http://mmisw.org/ont/mmi/device&format=n3
 * http://mmisw.org/orr-ont/api/v0/ont?uri=http://mmisw.org/ont/mmi/device&version=20101005T052358&format=n3
