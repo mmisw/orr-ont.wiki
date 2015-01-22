@@ -6,7 +6,7 @@ Similarly as with "[ont](https://github.com/mmisw/mmiorr/tree/master/org.mmisw.o
 | Output formats                   | RDF/XML, N3                       | RDF/XML, N3, JSON-LD             |
 | Request in other format          | Conversion always made            | Conversion only once then cached |
 | Ontology versions stored in      | Versioned form                    | Un-versioned form                |
-| "self-hosted" dispatch           | Supported                         | Supported                        |
+| "self-resolvable" URI dispatch   | Supported                         | Supported                        |
 | Organization (authority) support | Very minimal                      | Better supported (1)             |
 | Permissions                      | Minimal                           | Significantly improved (2)       |
 | Main dependencies, database      | BioPortal, MySQL, AllegroGraph    | MongoDB, AllegroGraph            |
