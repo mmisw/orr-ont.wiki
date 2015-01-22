@@ -1,4 +1,4 @@
-The spec is currently captured in [SequenceSpec.scala](https://github.com/mmisw/orr-ont/blob/30b0f87d701accd968c40c66e9a02dff66b5576d/src/test/scala/org/mmisw/orr/ont/SequenceSpec.scala). Below is the output.
+The spec is currently captured in [SequenceSpec.scala](https://github.com/mmisw/orr-ont/blob/f7b529be959029454e1b4e94f248e12d7bfbac81/src/test/scala/org/mmisw/orr/ont/app/SequenceSpec.scala). Below is the output.
 
 ```
 $ ./sbt test
@@ -92,6 +92,21 @@ $ ./sbt test
 [info] + succeed with member of corresponding org
 [info] + succeed with admin credentials
 [info]
+[info] Load an ont in triple store (POST /ts) should
+[info] + fail with no credentials
+[info] + fail with regular user credentials
+[info] + succeed with admin credentials
+[info]
+[info] Reload an ont in triple store (PUT /ts) should
+[info] + fail with no credentials
+[info] + fail with regular user credentials
+[info] + succeed with admin credentials
+[info]
+[info] Unload an ont from triple store (DELETE /ts) should
+[info] + fail with no credentials
+[info] + fail with regular user credentials
+[info] + succeed with admin credentials
+[info]
 [info] Delete an ont version (DELETE /ont) should
 [info] + fail with no credentials
 [info] + fail with non-member of corresponding org
@@ -120,8 +135,8 @@ $ ./sbt test
 [info]
 [info]
 [info] Total for specification SequenceSpec
-[info] Finished in 10 seconds, 837 ms
-[info] 63 examples, 0 failure, 0 error
+[info] Finished in 9 seconds, 676 ms
+[info] 72 examples, 0 failure, 0 error
 [info]
-[info] Passed: Total 63, Failed 0, Errors 0, Passed 63
+[info] Passed: Total 72, Failed 0, Errors 0, Passed 72
 ```
