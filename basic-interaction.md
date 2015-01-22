@@ -51,7 +51,7 @@ files {
 (if not already in the database, the 'admin' user is automatically created when orr-ont starts)
 
 ```shell
-$ http get :8080/api/v0/user
+$ http get :8081/api/v0/user
 HTTP/1.1 200 OK
 Content-Length: 58
 Content-Type: application/json;charset=UTF-8
@@ -67,7 +67,7 @@ Server: Jetty(8.1.8.v20121106)
 ```
 #### Create a user:
 ```shell
-$ http -a admin:admpw post :8080/api/v0/user userName=calvin firstName=Cal lastName=Vin password=hobbes
+$ http -a admin:admpw post :8081/api/v0/user userName=calvin firstName=Cal lastName=Vin password=hobbes
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 Expires: Thu, 01 Jan 1970 00:00:00 GMT
@@ -84,7 +84,7 @@ Transfer-Encoding: chunked
 
 #### Get all users:
 ```shell
-$ http get :8080/api/v0/user
+$ http get :8081/api/v0/user
 HTTP/1.1 200 OK
 Content-Length: 116
 Content-Type: application/json;charset=UTF-8
@@ -104,7 +104,7 @@ Server: Jetty(8.1.8.v20121106)
 
 #### Get a user:
 ```shell
-$ http get :8080/api/v0/user/calvin
+$ http get :8081/api/v0/user/calvin
 HTTP/1.1 200 OK
 Content-Length: 80
 Content-Type: application/json;charset=UTF-8
@@ -122,7 +122,7 @@ Server: Jetty(8.1.8.v20121106)
 #### Create an organization:
 
 ```shell
-$ http -a admin:admpw post :8080/api/v0/org orgName=mmi name="mmi project"  members:='["calvin"]'
+$ http -a admin:admpw post :8081/api/v0/org orgName=mmi name="mmi project"  members:='["calvin"]'
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 Expires: Thu, 01 Jan 1970 00:00:00 GMT
@@ -139,7 +139,7 @@ Transfer-Encoding: chunked
 
 #### Get all organizations:
 ```shell
-$ http get :8080/api/v0/org
+$ http get :8081/api/v0/org
 HTTP/1.1 200 OK
 Content-Length: 76
 Content-Type: application/json;charset=UTF-8
@@ -156,7 +156,7 @@ Server: Jetty(8.1.8.v20121106)
 
 #### Get an organization:
 ```shell
-$ http get :8080/api/v0/org/mmi
+$ http get :8081/api/v0/org/mmi
 HTTP/1.1 200 OK
 Content-Length: 74
 Content-Type: application/json;charset=UTF-8
@@ -171,7 +171,7 @@ Server: Jetty(8.1.8.v20121106)
 
 #### Get members of an organization:
 ```shell
-$ http get :8080/api/v0/org/mmi/members
+$ http get :8081/api/v0/org/mmi/members
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 Server: Jetty(8.1.8.v20121106)
@@ -189,7 +189,7 @@ Transfer-Encoding: chunked
 
 #### Register a new ontology:
 ```shell
-$ http -a admin:admpw -f post :8080/api/v0/ont uri=http://ont1 name=example orgName=mmi userName=calvin  file@src/test/resources/test.rdf format=rdf
+$ http -a admin:admpw -f post :8081/api/v0/ont uri=http://ont1 name=example orgName=mmi userName=calvin  file@src/test/resources/test.rdf format=rdf
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 Expires: Thu, 01 Jan 1970 00:00:00 GMT
@@ -210,7 +210,7 @@ Transfer-Encoding: chunked
 Note: filtering mechanism for queries is very preliminary (and low priority for the time being).
 
 ```shell
-$ http get :8080/api/v0/ont\?orgName=mmi
+$ http get :8081/api/v0/ont\?orgName=mmi
 HTTP/1.1 200 OK
 Content-Length: 143
 Content-Type: application/json;charset=UTF-8
@@ -220,7 +220,7 @@ Server: Jetty(8.1.8.v20121106)
     {
         "name": "self-hosted entry (renamed again5)",
         "orgName": "mmi",
-        "uri": "http://localhost:8080/ont/mmi/selfhosted",
+        "uri": "http://localhost:8081/ont/mmi/selfhosted",
         "versions": [
             "20141231T182618"
         ]
@@ -230,7 +230,7 @@ Server: Jetty(8.1.8.v20121106)
 
 #### Register a new version of the ontology above:
 ```shell
-$ http -a admin:admpw -f put :8080/api/v0/ont uri=http://ont1 userName=calvin file@src/test/resources/test.rdf format=rdf
+$ http -a admin:admpw -f put :8081/api/v0/ont uri=http://ont1 userName=calvin file@src/test/resources/test.rdf format=rdf
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 Expires: Thu, 01 Jan 1970 00:00:00 GMT
@@ -247,7 +247,7 @@ Transfer-Encoding: chunked
 ```
 
 ```shell
-$ http get :8080/api/v0/ont
+$ http get :8081/api/v0/ont
 HTTP/1.1 200 OK
 Content-Length: 82
 Content-Type: application/json;charset=UTF-8
@@ -267,7 +267,7 @@ Server: Jetty(8.1.8.v20121106)
 
 #### Get an ontology in a particular format:
 ```shell
-$ http get :8080/api/v0/ont\?uri=http://ont1\&format=n3
+$ http get :8081/api/v0/ont\?uri=http://ont1\&format=n3
 HTTP/1.1 200 OK
 Content-Length: 268
 Content-Type: text/n3;charset=UTF-8
@@ -275,7 +275,7 @@ Server: Jetty(8.1.8.v20121106)
 
 @base          <http://ont1> .
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix myont: <http://localhost:8080/ont/myorg/myont/> .
+@prefix myont: <http://localhost:8081/ont/myorg/myont/> .
 
 <myont:hobbes>  a  <Character> .
 
@@ -290,7 +290,7 @@ the service is located at `http://mmisw.org/ont/` then an ontology with URI
 `http://mmisw.org/ont/myontology` will be self-hosted.
 
 ```shell
-$ http -a admin:admpw -f post :8080/api/v0/ont uri=http://localhost:8080/ont/mmi/selfhosted name="self-hosted entry" orgName=mmi userName=calvin file@src/test/resources/test.rdf format=rdf
+$ http -a admin:admpw -f post :8081/api/v0/ont uri=http://localhost:8081/ont/mmi/selfhosted name="self-hosted entry" orgName=mmi userName=calvin file@src/test/resources/test.rdf format=rdf
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 Expires: Thu, 01 Jan 1970 00:00:00 GMT
@@ -301,21 +301,21 @@ Transfer-Encoding: chunked
 
 {
     "registered": "2015-01-01T02:26:18Z",
-    "uri": "http://localhost:8080/ont/mmi/selfhosted",
+    "uri": "http://localhost:8081/ont/mmi/selfhosted",
     "version": "20141231T182618"
 }
 ```
 
 #### Get a self-hosted ontology (with direct request to its URL):
 ```shell
-$ http get http://localhost:8080/ont/mmi/selfhosted
+$ http get http://localhost:8081/ont/mmi/selfhosted
 HTTP/1.1 200 OK
 Content-Length: 310
 Content-Type: application/rdf+xml;charset=UTF-8
 Server: Jetty(8.1.8.v20121106)
 
 <?xml version="1.0" ?>
-<rdf:RDF xmlns:myont="http://localhost:8080/ont/myorg/myont/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<rdf:RDF xmlns:myont="http://localhost:8081/ont/myorg/myont/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
     <Character rdf:about="myont:calvin">
         <myont:hasFriend rdf:resource="myont:hobbes"/>
     </Character>
@@ -324,15 +324,15 @@ Server: Jetty(8.1.8.v20121106)
 </rdf:RDF>
 
 #### Get self-hosted ontology in a particular format:
-$ http get http://localhost:8080/ont/mmi/selfhosted\?format\=n3
+$ http get http://localhost:8081/ont/mmi/selfhosted\?format\=n3
 HTTP/1.1 200 OK
 Content-Length: 297
 Content-Type: text/n3;charset=UTF-8
 Server: Jetty(8.1.8.v20121106)
 
-@base          <http://localhost:8080/ont/mmi/selfhosted> .
+@base          <http://localhost:8081/ont/mmi/selfhosted> .
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix myont: <http://localhost:8080/ont/myorg/myont/> .
+@prefix myont: <http://localhost:8081/ont/myorg/myont/> .
 
 <myont:hobbes>  a  <Character> .
 
@@ -342,7 +342,7 @@ Server: Jetty(8.1.8.v20121106)
 
 #### Change name of a version of an ontology:
 ```shell
-$ http -a admin:admpw -f put :8080/api/v0/ont uri=http://localhost:8080/ont/mmi/selfhosted version=20141231T182618 userName=calvin name="self-hosted entry (renamed)"
+$ http -a admin:admpw -f put :8081/api/v0/ont uri=http://localhost:8081/ont/mmi/selfhosted version=20141231T182618 userName=calvin name="self-hosted entry (renamed)"
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 Expires: Thu, 01 Jan 1970 00:00:00 GMT
@@ -353,14 +353,14 @@ Transfer-Encoding: chunked
 
 {
     "updated": "2015-01-01T02:26:18Z",
-    "uri": "http://localhost:8080/ont/mmi/selfhosted",
+    "uri": "http://localhost:8081/ont/mmi/selfhosted",
     "version": "20141231T182618"
 }
 ```
 
 #### Unregister a particular ontology version:
 ```shell
-$ http -a admin:admpw delete :8080/api/v0/ont\?uri=http://ont1\&version=20141231T181812\&userName=calvin
+$ http -a admin:admpw delete :8081/api/v0/ont\?uri=http://ont1\&version=20141231T181812\&userName=calvin
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 Expires: Thu, 01 Jan 1970 00:00:00 GMT
@@ -380,7 +380,7 @@ Transfer-Encoding: chunked
 
 (just omit the version parameter)
 ```shell
-$ http -a admin:admpw delete :8080/api/v0/ont\?uri=http://ont1\&userName=calvin
+$ http -a admin:admpw delete :8081/api/v0/ont\?uri=http://ont1\&userName=calvin
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
 Expires: Thu, 01 Jan 1970 00:00:00 GMT
