@@ -1,4 +1,4 @@
-Similarly as with "[ont](https://github.com/mmisw/ont)," the orr-ont service mainly provides an API for client applications to access and manage a repository of ontologies and corresponding submitting users.
+Similarly as with "[ont](https://github.com/mmisw/mmiorr/tree/master/org.mmisw.ont)," the orr-ont service mainly provides an API for client applications to access and manage a repository of ontologies and corresponding submitting users.
 
 The following is a comparison between "ont" and "orr-ont" with respect to various aspects. This is preliminary, not exhaustive, but should give a good sense of the intent.
 
