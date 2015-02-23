@@ -7,7 +7,6 @@ Users:
 Organizations:
 * http://mmisw.org/orr-ont/api/v0/org
 * http://mmisw.org/orr-ont/api/v0/org/mmi
-* http://mmisw.org/orr-ont/api/v0/org/mmi/members
 
 Ontologies:
 * http://mmisw.org/orr-ont/api/v0/ont
