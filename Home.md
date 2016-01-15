@@ -3,18 +3,19 @@ Similarly as with "[ont](https://github.com/mmisw/mmiorr/tree/master/org.mmisw.o
 | Aspect                           | ont                               | orr-ont                          |
 | ---------------------------      |-----------------------------------|---------------------             |
 | Request for latest version       | Conversion always made from the versioned form  | Immediately returned             |
-| Output formats                   | RDF/XML, N3                       | RDF/XML, N3, JSON-LD             |
+| Output formats                   | RDF/XML, N3                       | RDF/XML, RDF/JSON, JSON-LD, N3, Turtle, N-Triples, N-Quads        |
 | Request in other format          | Conversion always made            | Conversion only once then cached |
 | Ontology versions stored in      | Versioned form                    | Un-versioned form                |
 | "self-resolvable" URI dispatch   | Supported                         | Supported                        |
 | Organization (authority) support | Very minimal                      | Better supported (1)             |
-| Permissions                      | Minimal                           | Significantly improved (2)       |
+| Authentication                   | Minimal security                  | Significantly improved (2)       |
+| Authorization/permissions        | Minimal                           | Significantly improved (1)       |
 | Main dependencies, database      | BioPortal, MySQL, AllegroGraph    | MongoDB, AllegroGraph            |
 | Language/dispatch mechanism      | Java / Servlet                    | Scala / Scalatra                 |
 
 (1) Organizations are explicitly modeled in orr-ont. All ontology submissions are associated with corresponding  organizations. An organization has members, and only members can register ontologies for that organization. 
 
-(2) Initially, Basic Authentication, which, along with HTTPS, should be good enough.
+(2) [Basic Authentication](https://en.wikipedia.org/wiki/Basic_access_authentication) and [JSON WEb Tokens](http://jwt.io/).
 
 In general, because of the new and simplified mechanisms in orr-ont, a number of benefits are expected:
 * Easier installation of main dependencies (MongoDB, AllegroGraph)
