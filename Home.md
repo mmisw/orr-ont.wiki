@@ -2,21 +2,21 @@ Similarly as with "[ont](https://github.com/mmisw/mmiorr/tree/master/org.mmisw.o
 
 | Aspect                           | ont                               | orr-ont                          |
 | ---------------------------      |-----------------------------------|---------------------             |
-| HTTP interface                   | Rather ad hoc                     | RESTful                          |
-| Explicit "voc2rdf" and "vine" formats   | no                         | yes (0)                          |
-| Support for multiple classes in "voc2rdf"  | no                      | yes                              |
-| Request for latest version       | Conversion always made from the versioned form  | Immediately returned             |
-| Output formats                   | RDF/XML, N3                       | RDF/XML, RDF/JSON, JSON-LD, N3, Turtle, N-Triples, N-Quads        |
-| Request in other format          | Conversion always made            | Conversion done only once then cached |
-| Ontology versions stored in      | Versioned form                    | Un-versioned form                |
-| Organization (authority) support | Very minimal                      | Better supported (1)             |
-| Authentication                   | Limited security                  | Significantly improved (2)       |
-| Authorization/permissions        | Minimal                           | Significantly improved (1)       |
-| "self-resolvable" URI HTML dispatch  | Redirection to separate UI webapp | Direct dispatch (3)          |
-| Database dependencies            | BioPortal, MySQL                  | MongoDB                          |
+| HTTP interface                   | Rather ad hoc                     | ✅ RESTful                          |
+| Explicit "voc2rdf" and "vine" formats   | no                         | ✅ yes (0)                          |
+| Support for multiple classes in "voc2rdf"  | no                      | ✅ yes                              |
+| Request for latest version       | Conversion always made from the versioned form  | ✅ Immediately returned             |
+| Output formats                   | RDF/XML, N3                       | ✅ RDF/XML, RDF/JSON, JSON-LD, N3, Turtle, N-Triples, N-Quads        |
+| Request in other format          | Conversion always made            | ✅ Conversion done only once then cached |
+| Ontology versions stored in      | Versioned form                    | ✅ Un-versioned form                |
+| Organization (authority) support | Very minimal                      | ✅ Better supported (1)             |
+| Authentication                   | Limited security                  | ✅ Significantly improved (2)       |
+| Authorization/permissions        | Minimal                           | ✅ Significantly improved (1)       |
+| "self-resolvable" URI HTML dispatch  | Redirection to separate UI webapp | ✅ Direct dispatch (3)          |
+| Database dependencies            | BioPortal, MySQL                  | ✅ MongoDB                          |
 | Triple store dependency          | AllegroGraph                      | AllegroGraph                     |
-| Language / HTTP mechanism        | Java / Servlet                    | Scala / Scalatra                 |
-| Unit/integration testing         | Limited                           | Comprehensive                    |
+| Language / HTTP mechanism        | Java / Servlet                    | ✅ Scala / Scalatra                 |
+| Unit/integration testing         | Limited                           | ✅ Comprehensive                    |
 
 
 In general, because of the new and simplified mechanisms in orr-ont, a number of benefits are expected:
@@ -38,4 +38,3 @@ Also, the code is simplified and should be easier to maintain and extend thanks 
 >(3) Direct dispatch so the original ontology URI (URL case) is retained in the browser URL field. (Redirection has often caused confusion regarding the proper URI for ontology identification.)
 >
 >(4) However, other HTTP frameworks, apparently much more actively maintained, may be considered in a future version including [Akka HTTP](http://doc.akka.io/docs/akka/2.4.6/scala/http/) and [Play](https://www.playframework.com/documentation/2.5.x/ScalaHome).
-
