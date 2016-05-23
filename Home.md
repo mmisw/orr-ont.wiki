@@ -16,7 +16,7 @@ Similarly as with "[ont](https://github.com/mmisw/mmiorr/tree/master/org.mmisw.o
 | Database dependencies            | BioPortal, MySQL                  | ✅ MongoDB                          |
 | Triple store dependency          | AllegroGraph                      | AllegroGraph                     |
 | Language / HTTP mechanism        | Java / Servlet                    | ✅ Scala / Scalatra                 |
-| Unit/integration testing         | Limited                           | ✅ Comprehensive                    |
+| Unit/integration testing         | Minimal                           | ✅ Comprehensive                    |
 
 
 In general, because of the new and simplified mechanisms in orr-ont, a number of benefits are expected:
