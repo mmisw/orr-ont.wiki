@@ -1,48 +1,17 @@
 ## Some manual interaction ##
 
-For specification and tests, see [here](specification).
+For the test specification see [here](specification).
 
-The interaction described below was done on the command line using [httpie](https://github.com/jakubroztocil/httpie). You may also want to use a tool like [Robomongo](http://robomongo.org/) to inspect the actual contents of the Mongo collections as you perform the operations.
+**NOTE** 
 
-**Note**:  (in general, this is work in progress, and as time permits :/)
-* All authenticated interaction uses basic HTTP authentication; a more definitive/appropriate mechanism TBD.
-* Except for ontology resolution (that can be dispatched in different formats), all API interaction is mostly JSON-oriented: the orr-ont service is mainly intended to be used by applications (not end-users). 
-* Responses shown below reflect information for purposes of the response itself (not necessarily reflecting the structure or whole contents of corresponding document(s) in the database).
-* There's no yet complete consistency in the operations.
+- The interaction described below was done for development purposes. For user-oriented documentation of the REST API, see https://mmisw.org/orrdoc/rest/
+- The specific parameters and operations used below may have changed since the time this exercise was captured. Please let us know about any questions regarding https://mmisw.org/orrdoc/rest/. For any missing of unclear aspects, please review the corresponding issue tracker at (https://github.com/mmisw/mmiorr-docs/issues) (feel free to enter issues there as necessary).
 
+-------
 
-Start mongo if not already running, for example:
-```shell
-$ mkdir ~/orr-ont-base-directory/mongo-dbpath
-$ mongod --dbpath ~/orr-ont-base-directory/mongo-dbpath
-```
+Exercise performed on the command line using [HTTPie](https://httpie.org/).
+Except for ontology resolution (that can be dispatched in different formats), all API interaction is mostly JSON-oriented: the orr-ont service is mainly intended to be used by applications (not end-users). 
 
-Start orr-ont:
-```shell
-$ cd orr-ont
-$ ./sbt 'container:start'
-```
-Make sure `/etc/orront.conf` has the corresponding mongo connection parameters. This file looks like the following for the interaction described below:
-```conf
-admin {
-  password = "admpw"
-}
-
-mongo {
-  host = localhost
-  port = 27017
-  db   = orr-ont
-
-  // collection names:
-  ontologies    = ontologies
-  users         = users
-  organizations = organizations
-}
-
-files {
-    baseDirectory = /Users/carueda/orr-ont-base-directory
-}
-```
 
 ### Users
 
