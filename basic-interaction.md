@@ -5,7 +5,7 @@ For the test specification see [here](specification).
 **NOTE** 
 
 - The interaction described below was done for development purposes. For user-oriented documentation of the REST API, see https://mmisw.org/orrdoc/rest/
-- The specific parameters and operations used below may have changed since the time this exercise was captured. Please let us know about any questions regarding https://mmisw.org/orrdoc/rest/. For any missing of unclear aspects, please review the corresponding issue tracker at (https://github.com/mmisw/mmiorr-docs/issues) (feel free to enter issues there as necessary).
+- The specific parameters and operations used below may have changed since the time this exercise was captured. Please let us know about any questions regarding https://mmisw.org/orrdoc/rest/. For any missing of unclear aspects, please review the corresponding issue tracker at https://github.com/mmisw/mmiorr-docs/issues (feel free to enter issues there as necessary).
 
 -------
 
